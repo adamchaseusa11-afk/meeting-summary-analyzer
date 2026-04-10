@@ -1,8 +1,4 @@
-# Vercel deployment configuration
-# This file helps Vercel optimize deployment
-
-[env]
-.env.example
-
-[build]
-# Ensure we're building with the latest Node.js
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next"
+}
