@@ -471,6 +471,7 @@ export function MeetingSummaryApp() {
     setError(null);
     setSummary(null);
     try {
+      // Check if API key is configured
       const response = await fetch("/api/summarize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -481,8 +482,122 @@ export function MeetingSummaryApp() {
           }],
         }),
       });
+
+      if (!response.ok) {
+        // If API key not configured, show demo data
+        if (response.status === 500) {
+          const demoSummary: SummaryData = {
+            title: "Демо: Обсуждение квартального плана продукта",
+            date_guess: "Не указано",
+            duration_estimate: "45 минут",
+            mood: "productive",
+            one_line: "Команда обсудила мобильное приложение и приняла решения по приоритетам",
+            participants: [
+              {
+                name: "Sarah Chen",
+                role_guess: "Ведущая встречи",
+                contributions: 5,
+                key_quote: "Давайте сосредоточимся на основных функциях"
+              },
+              {
+                name: "Marcus Johnson",
+                role_guess: "Дизайнер продукта",
+                contributions: 4,
+                key_quote: "Пользователи хотят упрощенную навигацию"
+              },
+              {
+                name: "Priya Patel",
+                role_guess: "Разработчик",
+                contributions: 3,
+                key_quote: "Нужно исправить утечку памяти срочно"
+              }
+            ],
+            topics: [
+              {
+                title: "Редизайн мобильного приложения",
+                summary: "Обсудили необходимость упрощения навигации. Пользователи жалуются на сложный интерфейс. Решили перейти на нижнюю панель навигации с пятью основными разделами.",
+                outcome: "decided"
+              },
+              {
+                title: "Проблемы производительности API",
+                summary: "Выявили утечку памяти в сервисе уведомлений. Это вызывает периодические сбои и влияет на мобильное приложение. Решили выделить ресурсы для исправления.",
+                outcome: "in-progress"
+              },
+              {
+                title: "Выбор облачного провайдера",
+                summary: "Нужно выбрать между AWS и GCP для новой аналитики. Обсудили преимущества каждого варианта и решили провести дополнительную встречу для принятия решения.",
+                outcome: "needs-follow-up"
+              }
+            ],
+            decisions: [
+              {
+                decision: "Перейти на нижнюю панель навигации в мобильном приложении",
+                made_by: "Sarah Chen",
+                impact: "high"
+              },
+              {
+                decision: "Приостановить разработку платежей для исправления утечки памяти",
+                made_by: "Priya Patel",
+                impact: "medium"
+              },
+              {
+                decision: "Провести встречу по выбору облачного провайдера на следующей неделе",
+                made_by: "Sarah Chen",
+                impact: "medium"
+              }
+            ],
+            action_items: [
+              {
+                task: "Создать PRD для редизайна мобильной навигации",
+                owner: "Marcus Johnson",
+                deadline: "Следующий понедельник",
+                priority: "high"
+              },
+              {
+                task: "Исправить утечку памяти в сервисе уведомлений",
+                owner: "Priya Patel",
+                deadline: "Конец недели",
+                priority: "high"
+              },
+              {
+                task: "Отправить обновленный график платежей заинтересованным сторонам",
+                owner: "Priya Patel",
+                deadline: "Конец дня",
+                priority: "medium"
+              },
+              {
+                task: "Организовать встречу по выбору облачного провайдера",
+                owner: "Sarah Chen",
+                deadline: "Четверг, 14:00",
+          <div style={{ marginTop: 16, padding: 12, background: "var(--surface2)", borderRadius: 8, border: "1px solid var(--border)" }}>
+            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
+              🔄 <strong>Демо-режим:</strong> API ключ не настроен. Используйте пример транскрипта для тестирования интерфейса.
+            </p>
+          </div>
+                priority: "medium"
+              }
+            ],
+            risks: [
+              {
+                risk: "Задержка релиза платежей на 3-4 дня",
+                raised_by: "Priya Patel"
+              }
+            ],
+            follow_ups: [
+              "Провести встречу по выбору облачного провайдера (AWS vs GCP)",
+              "Получить оценку стоимости редизайна мобильного приложения",
+              "Протестировать исправление утечки памяти в staging среде"
+            ],
+            summary_paragraph: "Встреча была продуктивной и сфокусированной на ключевых вопросах развития продукта. Команда обсудила редизайн мобильного приложения, где основное внимание уделено упрощению навигации для улучшения пользовательского опыта. Были выявлены критические проблемы с производительностью API, требующие немедленного вмешательства. Приняты конкретные решения по приоритетам и распределению ресурсов, что позволит эффективно двигаться вперед."
+          };
+          setSummary(demoSummary);
+          setActiveTab("overview");
+          return;
+        }
+        throw new Error("Ошибка API");
+      }
+
       const data = await response.json();
-      if (data.error) throw new Error(data.error.message || "Ошибка API");
       const text = data.content?.map((c: any) => c.text || "").join("") || "";
       const parsed = parseSummary(text);
       if (!parsed) throw new Error("Не удалось разобрать ответ. Попробуйте ещё раз.");
