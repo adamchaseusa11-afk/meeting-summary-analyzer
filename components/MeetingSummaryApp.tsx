@@ -189,14 +189,14 @@ function buildPdfHtml(summary: SummaryData): string {
   const risksHtml = (summary.risks || []).length > 0 ? `
     <div class="section">
       <h2>⚠️ Риски и проблемы</h2>
-      ${summary.risks.map(r => `<div class="risk-item"><strong>${r.risk}</strong> <span class="raised-by">— ${r.raised_by}</span></div>`).join("")}
+      ${(summary.risks || []).map(r => `<div class="risk-item"><strong>${r.risk}</strong> <span class="raised-by">— ${r.raised_by}</span></div>`).join("")}
     </div>
   ` : "";
 
   const followUpsHtml = (summary.follow_ups || []).length > 0 ? `
     <div class="section">
       <h2>➡️ Требует продолжения</h2>
-      <ul>${summary.follow_ups.map(f => `<li>${f}</li>`).join("")}</ul>
+      <ul>${(summary.follow_ups || []).map(f => `<li>${f}</li>`).join("")}</ul>
     </div>
   ` : "";
 
