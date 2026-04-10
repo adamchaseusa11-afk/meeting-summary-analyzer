@@ -792,8 +792,8 @@ export function MeetingSummaryApp() {
                   {summary.risks?.length > 0 && (
                     <div className="card" style={{ borderColor: "rgba(239,68,68,0.2)" }}>
                       <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, display: "flex", alignItems: "center", gap: 8, color: "#f87171" }}><Icons.AlertTriangle /> Риски и проблемы</h3>
-                      {summary.risks.map((r, i) => (
-                        <div key={i} style={{ padding: 10, background: "rgba(239,68,68,0.04)", borderRadius: 8, marginBottom: i < summary.risks.length - 1 ? 8 : 0, fontSize: 13.5 }}>
+                      {summary.risks?.map((r, i) => (
+                        <div key={i} style={{ padding: 10, background: "rgba(239,68,68,0.04)", borderRadius: 8, marginBottom: i < (summary.risks?.length || 0) - 1 ? 8 : 0, fontSize: 13.5 }}>
                           <span style={{ color: "var(--fg)" }}>{r.risk}</span>
                           <span style={{ color: "var(--muted)", marginLeft: 8, fontSize: 12 }}> — {r.raised_by}</span>
                         </div>
@@ -803,7 +803,7 @@ export function MeetingSummaryApp() {
                   {summary.follow_ups?.length > 0 && (
                     <div className="card">
                       <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>Требует продолжения</h3>
-                      {summary.follow_ups.map((f, i) => (
+                      {summary.follow_ups?.map((f, i) => (
                         <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 8, fontSize: 13.5, color: "var(--muted)" }}>
                           <span style={{ color: "var(--accent)", marginTop: 2, flexShrink: 0 }}>➡️</span><span>{f}</span>
                         </div>
