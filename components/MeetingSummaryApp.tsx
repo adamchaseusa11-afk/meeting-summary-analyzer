@@ -569,11 +569,6 @@ export function MeetingSummaryApp() {
                 task: "Организовать встречу по выбору облачного провайдера",
                 owner: "Sarah Chen",
                 deadline: "Четверг, 14:00",
-          <div style={{ marginTop: 16, padding: 12, background: "var(--surface2)", borderRadius: 8, border: "1px solid var(--border)" }}>
-            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
-              🔄 <strong>Демо-режим:</strong> API ключ не настроен. Используйте пример транскрипта для тестирования интерфейса.
-            </p>
-          </div>
                 priority: "medium"
               }
             ],
@@ -684,6 +679,11 @@ export function MeetingSummaryApp() {
           <p style={{ color: "var(--muted)", fontSize: 14, maxWidth: 520, margin: "0 auto" }}>
             Загрузите .docx или вставьте транскрипт — получите мгновенную ИИ-сводку с задачами, решениями и аналитикой на русском.
           </p>
+          <div style={{ marginTop: 16, padding: 12, background: "var(--surface2)", borderRadius: 8, border: "1px solid var(--border)" }}>
+            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0 }}>
+              🔄 <strong>Демо-режим:</strong> API ключ не настроен. Используйте пример транскрипта для тестирования интерфейса.
+            </p>
+          </div>
         </div>
 
         {!summary && (
