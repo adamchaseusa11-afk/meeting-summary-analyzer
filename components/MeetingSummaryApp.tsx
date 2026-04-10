@@ -793,7 +793,7 @@ export function MeetingSummaryApp() {
                     <div className="card" style={{ borderColor: "rgba(239,68,68,0.2)" }}>
                       <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, display: "flex", alignItems: "center", gap: 8, color: "#f87171" }}><Icons.AlertTriangle /> Риски и проблемы</h3>
                       {summary.risks?.map((r, i) => (
-                        <div key={i} style={{ padding: 10, background: "rgba(239,68,68,0.04)", borderRadius: 8, marginBottom: i < (summary.risks?.length || 0) - 1 ? 8 : 0, fontSize: 13.5 }}>
+                        <div key={i} style={{ padding: 10, background: "rgba(239,68,68,0.04)", borderRadius: 8, marginBottom: (summary.risks && i < summary.risks.length - 1) ? 8 : 0, fontSize: 13.5 }}>
                           <span style={{ color: "var(--fg)" }}>{r.risk}</span>
                           <span style={{ color: "var(--muted)", marginLeft: 8, fontSize: 12 }}> — {r.raised_by}</span>
                         </div>
